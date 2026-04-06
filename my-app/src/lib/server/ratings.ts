@@ -1,0 +1,80 @@
+import { env } from "$env/dynamic/private";
+import { MongoClient } from "mongodb";
+
+const databaseName = env.MONGODB_DB_NAME ?? "visit_neretva";
+const collectionName = "ratings";
+
+let cachedClient: MongoClient | null = null;
+
+function getClient(): MongoClient {
+  if (!env.MONGODB_URI) {
+    throw new Error("Missing MONGODB_URI env variable");
+  }
+
+  if (cachedClient) {
+    return cachedClient;
+  }
+
+  cachedClient = new MongoClient(env.MONGODB_URI);
+  return cachedClient;
+}
+
+async function getCollection() {
+  const client = getClient();
+  await client.connect();
+  return client.db(databaseName).collection(collectionName);
+}
+
+export type RatingStats = {
+  averageRating: number;
+  numRating: number;
+};
+
+export async function getSpotRatingStats(
+  spotId: number
+): Promise<RatingStats | null> {
+  const ratings = await getCollection();
+
+  const result = await ratings
+    .aggregate<{ averageRating: number; numRating: number }>([
+      { $match: { spotId } },
+      {
+        $group: {
+          _id: "$spotId",
+          averageRating: { $avg: "$rating" },
+          numRating: { $sum: 1 },
+        },
+      },
+    ])
+    .next();
+
+  if (!result) {
+    return null;
+  }
+
+  return {
+    averageRating: Number(result.averageRating.toFixed(1)),
+    numRating: result.numRating,
+  };
+}
+
+export async function saveSpotRating(
+  spotId: number,
+  rating: number
+): Promise<RatingStats> {
+  const ratings = await getCollection();
+
+  await ratings.insertOne({
+    spotId,
+    rating,
+    createdAt: new Date(),
+  });
+
+  const updatedStats = await getSpotRatingStats(spotId);
+
+  if (!updatedStats) {
+    throw new Error("Failed to calculate rating stats after insert");
+  }
+
+  return updatedStats;
+}

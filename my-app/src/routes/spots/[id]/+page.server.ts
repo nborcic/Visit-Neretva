@@ -1,67 +1,64 @@
+import { fail } from "@sveltejs/kit";
 import { spots } from "$lib/sampleData";
-import { promises as fs } from "fs";
+import { getSpotRatingStats, saveSpotRating } from "$lib/server/ratings";
+import type { Actions, PageServerLoad } from "./$types";
 
-export async function load({ params }) {
-  for (const spot of spots) {
-    if (spot.id + "" == params.id) {
-      return spot;
-    }
+export const load: PageServerLoad = async ({ params }) => {
+  const spotId = Number(params.id);
+
+  if (!Number.isInteger(spotId)) {
+    return fail(400, { message: "Invalid spot id" });
   }
-  try {
-    const spotId = parseInt(params.id, 10);
-    const spot = spots.find((s: any) => s.id === spotId);
 
-    if (spot) {
-      return {
-        props: { data: spot },
-      };
-    } else {
-      return {
-        status: 404,
-        error: new Error("Spot not found"),
-      };
-    }
-  } catch (error) {
-    console.error("Error loading spot data:", error);
-    return {
-      status: 500,
-      error: "Internal Server ErrorR",
-    };
+  const spot = spots.find((s) => s.id === spotId);
+
+  if (!spot) {
+    return fail(404, { message: "Spot not found" });
   }
-}
 
-export const actions = {
-  myform: async ({ request }) => {
-    const formData = await request.formData();
-    const selRating = formData.get("selRating");
-    const spotId = formData.get("spotId");
-    console.log(spotId, selRating);
+  const savedRatings = await getSpotRatingStats(spotId);
 
-    // await updateDataFile(star, spots);
+  if (!savedRatings) {
+    return spot;
+  }
 
-    return {};
-  },
+  return {
+    ...spot,
+    averageRating: savedRatings.averageRating,
+    numRating: savedRatings.numRating,
+  };
 };
 
-async function updateDataFile(newName: any, spots: any) {
-  // const filePath = "static/sampleData.json";
+export const actions: Actions = {
+  myform: async ({ request }) => {
+    const formData = await request.formData();
+    const spotId = Number(formData.get("spotId"));
+    const selRating = Number(formData.get("selRating"));
 
- 
+    if (!Number.isInteger(spotId) || !Number.isInteger(selRating)) {
+      return fail(400, { message: "Invalid rating payload" });
+    }
 
-  // const data = JSON.parse(await fs.readFile(filePath, "utf8"));
+    if (selRating < 1 || selRating > 5) {
+      return fail(400, { message: "Rating must be 1-5" });
+    }
 
-  // await fs.writeFile(filePath, JSON.stringify(data, null, 2), "utf8");
-}
+    const spot = spots.find((s) => s.id === spotId);
 
-// import Database from "better-sqlite3";
-// import { spots as importedSpots } from "$lib/sampleData";
-// import { error } from "@sveltejs/kit";
-// const db = new Database("./chinook.db");
+    if (!spot) {
+      return fail(404, { message: "Spot not found" });
+    }
+    
+    const updatedRatings = await saveSpotRating(spotId, selRating);
+    
+    spot.numRating = updatedRatings.numRating;
+    spot.averageRating = updatedRatings.averageRating;
 
-// actions.post = async function () {
-//   const db = new Database("./chinook.db");
-//   if (!db) {
-//     console.error(error);
-//   }
-//   console.log("Connected to the chinook database.");
-// };
+    return {
+      success: true,
+      rating: selRating,
+      averageRating: updatedRatings.averageRating,
+      numRating: updatedRatings.numRating,
+    };
+  },
+};
