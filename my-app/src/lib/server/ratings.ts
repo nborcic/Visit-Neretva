@@ -1,13 +1,13 @@
-import { env } from "$env/dynamic/private";
+import { MONGODB_DB_NAME, MONGODB_URI } from "$env/static/private";
 import { MongoClient } from "mongodb";
 
-const databaseName = env.MONGODB_DB_NAME ?? "visit_neretva";
+const databaseName = MONGODB_DB_NAME || "visit_neretva";
 const collectionName = "ratings";
 
 let cachedClient: MongoClient | null = null;
 
 function getClient(): MongoClient {
-  if (!env.MONGODB_URI) {
+  if (!MONGODB_URI) {
     throw new Error("Missing MONGODB_URI env variable");
   }
 
@@ -15,7 +15,7 @@ function getClient(): MongoClient {
     return cachedClient;
   }
 
-  cachedClient = new MongoClient(env.MONGODB_URI);
+  cachedClient = new MongoClient(MONGODB_URI);
   return cachedClient;
 }
 
