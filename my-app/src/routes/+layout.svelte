@@ -12,6 +12,12 @@
     { name: "Climb", q: "climb" },
     { name: "Heights", q: "high" },
   ];
+
+  const runSearch = () => {
+    const query = inputValue.trim();
+    if (!query) return;
+    goto(`/search?q=${encodeURIComponent(query)}`);
+  };
 </script>
 
 <div class="flex flex-col items-center h-screen font-Manrope font-normal">
@@ -44,14 +50,16 @@
               type="text"
               id="input"
               bind:value={inputValue}
+              on:keydown={(event) => event.key === "Enter" && runSearch()}
               class="block p-2 pl-10 rounded-xl w-full text-sm text-gray-900 border border-gray-300 bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
               placeholder="Explore Neretva"
               required
             />
             <button
-              type="submit"
+              type="button"
               id="btn"
               disabled={!inputValue}
+              on:click={runSearch}
               class="text-black rounded-2xl bg-white hover:bg-[rgb(232,158,61)] hover:text-white focus:ring-4 focus:outline-none focus:ring-green-500 font-medium text-sm px-2 py-2"
               >Search</button
             >
