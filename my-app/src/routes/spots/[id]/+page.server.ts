@@ -20,7 +20,12 @@ export const load: PageServerLoad = async ({ params }) => {
 
   let savedRatings = null;
   try {
-    savedRatings = await getSpotRatingStats(spotId);
+    // Never block navigation on DB; worst case matches Mongo timeouts (~5s), not 30s.
+    const timeoutMs = 4_000;
+    savedRatings = await Promise.race([
+      getSpotRatingStats(spotId),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), timeoutMs)),
+    ]);
   } catch (dbError) {
     console.error("Failed to fetch rating stats:", dbError);
   }

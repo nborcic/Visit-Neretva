@@ -15,7 +15,12 @@ function getClient(): MongoClient {
     return cachedClient;
   }
 
-  cachedClient = new MongoClient(MONGODB_URI);
+  // Defaults are 30s — spot pages felt "stuck" when Atlas/network was slow or blocked.
+  cachedClient = new MongoClient(MONGODB_URI, {
+    serverSelectionTimeoutMS: 5_000,
+    connectTimeoutMS: 5_000,
+    socketTimeoutMS: 10_000,
+  });
   return cachedClient;
 }
 
