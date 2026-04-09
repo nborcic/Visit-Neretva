@@ -7,7 +7,7 @@
   import { navigateToSpot } from "$lib/utils.js";
 
   export let data;
-  let spots = data.spots;
+  let spots = data?.spots ?? [];
  
   onMount(() => {
     // console.log(data);
