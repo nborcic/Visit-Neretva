@@ -21,7 +21,7 @@
         <div
           class="flex justify-between items-center px-8 py-2 border-b border-b-gray-300"
         >
-          <a href="/spots">
+          <a href="/">
             <div class=" p-3 rounded-2xl cursor-pointer font-bold">
               <h1 class="text-2xl">Visit Neretva</h1>
             </div>

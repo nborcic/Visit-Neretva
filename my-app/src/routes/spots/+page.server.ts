@@ -1,8 +1,6 @@
-import { promises as fs } from "fs";
-export async function load({ params }) {
-  const filePath = "static/sampleData1.json";
-  // await fs.writeFile(filePath, JSON.stringify(spots, null, 2), "utf8"); // undo to reset sampleData file
-  const data = JSON.parse(await fs.readFile(filePath, "utf8"));
+import { spots } from "$lib/sampleData";
+import type { PageServerLoad } from "./$types";
 
-  return { spots: data };
+export const load: PageServerLoad = async () => {
+  return { spots };
 }
