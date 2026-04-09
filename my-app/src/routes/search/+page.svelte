@@ -1,8 +1,6 @@
 <script lang="ts">
   export let data;
   let inputValue = "";
-
-  import { navigateToSpot } from "$lib/utils.ts";
   $: searchResults = data.spots;
 </script>
 
@@ -13,10 +11,9 @@
   {#if searchResults.length > 0}
     <div class="grid grid-cols-3 gap-4 w-full mx-auto">
       {#each searchResults as spot}
-        <div
+        <a
+          href={`/spots/${spot.id}`}
           class="flex flex-col items-start gap-2 border-gray-400 hover:cursor-pointer rounded-xl shadow-md w-full font-Manrope h-[310px] hover:shadow-lg transition ease-in-out hover:bg-[rgb(232,158,61)]"
-          role="presentation"
-          on:click={() => navigateToSpot(spot.id)}
         >
           <div class="w-full h-[200px]">
             <img
@@ -33,7 +30,7 @@
           <div class="text-left text-[16px] font-normal leading-[24px] pl-4">
             {spot.description}
           </div>
-        </div>
+        </a>
       {/each}
     </div>
   {:else}
