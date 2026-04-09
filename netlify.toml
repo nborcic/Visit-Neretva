@@ -1,8 +1,0 @@
-[build]
-  base = "my-app"
-  command = "npm run build"
-  publish = ".netlify/server"
-
-[functions]
-  directory = ".netlify/functions-internal"
-  node_bundler = "esbuild"

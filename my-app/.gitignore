@@ -2,12 +2,10 @@
 node_modules/
 .svelte-kit/
 build/
-.netlify/
 .vercel/
 .output/
 data/
 functions/
-netlify/
 
 # Environment files (keep template only)
 .env
@@ -16,3 +14,4 @@ netlify/
 
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+.vercel
