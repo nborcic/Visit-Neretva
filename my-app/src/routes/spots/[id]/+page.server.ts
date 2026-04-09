@@ -16,7 +16,12 @@ export const load: PageServerLoad = async ({ params }) => {
     return fail(404, { message: "Spot not found" });
   }
 
-  const savedRatings = await getSpotRatingStats(spotId);
+  let savedRatings = null;
+  try {
+    savedRatings = await getSpotRatingStats(spotId);
+  } catch (dbError) {
+    console.error("Failed to fetch rating stats:", dbError);
+  }
 
   if (!savedRatings) {
     return spot;
@@ -49,7 +54,13 @@ export const actions: Actions = {
       return fail(404, { message: "Spot not found" });
     }
     
-    const updatedRatings = await saveSpotRating(spotId, selRating);
+    let updatedRatings;
+    try {
+      updatedRatings = await saveSpotRating(spotId, selRating);
+    } catch (dbError) {
+      console.error("Failed to save spot rating:", dbError);
+      return fail(500, { message: "Rating service is unavailable" });
+    }
     
     spot.numRating = updatedRatings.numRating;
     spot.averageRating = updatedRatings.averageRating;

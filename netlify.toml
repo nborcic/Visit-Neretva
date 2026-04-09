@@ -1,0 +1,6 @@
+[build]
+  base = "my-app"
+  command = "npm run build"
+
+[functions]
+  node_bundler = "esbuild"
