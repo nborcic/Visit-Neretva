@@ -78,7 +78,8 @@
   {#each spots as spot}
     <a
       href={`/spots/${spot.id}`}
-      class="flex flex-col items-start gap-2 border-gray-400 hover:cursor-pointer rounded-xl shadow-md w-full font-Manrope h-[310px] hover:shadow-lg transition ease-in-out hover:bg-green-500"
+      data-sveltekit-preload-data="hover"
+      class="no-underline text-inherit flex flex-col items-start gap-2 border-gray-400 hover:cursor-pointer rounded-xl shadow-md w-full font-Manrope h-[310px] hover:shadow-lg transition ease-in-out hover:bg-green-500"
     >
       <div class="w-full h-[200px]">
         <img

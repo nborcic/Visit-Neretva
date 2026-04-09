@@ -1,10 +1,8 @@
 <script lang="ts">
-  import { goto } from "$app/navigation";
   import { onMount } from "svelte";
   import { pics } from "$lib/carouselPics";
   import emblaCarouselSvelte from "embla-carousel-svelte";
   import Autoplay from "embla-carousel-autoplay";
-  import { navigateToSpot } from "$lib/utils.js";
 
   export let data;
   let spots = data?.spots ?? [];
@@ -77,10 +75,10 @@
 </div>
 <div class="grid grid-cols-3 gap-4 w-full mx-auto">
   {#each spots as spot}
-    <div
-      class="flex flex-col items-start gap-2 border-gray-400 hover:cursor-pointer rounded-xl shadow-md w-full font-Manrope h-[310px] hover:shadow-lg transition ease-in-out hover:bg-green-500"
-      role="presentation"
-      on:click={() => navigateToSpot(spot.id)}
+    <a
+      href={`/spots/${spot.id}`}
+      data-sveltekit-preload-data="hover"
+      class="no-underline text-inherit flex flex-col items-start gap-2 border-gray-400 hover:cursor-pointer rounded-xl shadow-md w-full font-Manrope h-[310px] hover:shadow-lg transition ease-in-out hover:bg-green-500"
     >
       <div class="w-full h-[200px]">
         <img
@@ -97,7 +95,7 @@
       <div class="text-left text-[16px] font-normal leading-[24px] pl-4">
         {spot.description}
       </div>
-    </div>
+    </a>
   {/each}
 </div>
 <div class="text-2xl mt-20 font-bold flex justify-center items-center">

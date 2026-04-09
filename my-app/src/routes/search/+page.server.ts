@@ -1,5 +1,5 @@
 import { spots } from "$lib/sampleData";
-export async function load({ url }) {
+export async function load({ url }: { url: URL }) {
   const q = (url.searchParams.get("q") ?? "").trim().toLowerCase();
 
   if (!q) {
