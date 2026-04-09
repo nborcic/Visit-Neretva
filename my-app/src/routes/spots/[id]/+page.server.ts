@@ -3,6 +3,8 @@ import { spots } from "$lib/sampleData";
 import { getSpotRatingStats, saveSpotRating } from "$lib/server/ratings";
 import type { Actions, PageServerLoad } from "./$types";
 
+export const prerender = false;
+
 export const load: PageServerLoad = async ({ params }) => {
   const spotId = Number(params.id);
 
