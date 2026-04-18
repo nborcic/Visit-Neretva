@@ -1,6 +1,5 @@
 <script lang="ts">
   import "../app.css";
-  import "$lib/sampleData.ts";
   import { goto } from "$app/navigation";
 
   let inputValue = "";

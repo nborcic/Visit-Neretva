@@ -69,9 +69,6 @@ export const actions: Actions = {
       return fail(500, { message: "Rating service is unavailable" });
     }
     
-    spot.numRating = updatedRatings.numRating;
-    spot.averageRating = updatedRatings.averageRating;
-
     return {
       success: true,
       rating: selRating,
