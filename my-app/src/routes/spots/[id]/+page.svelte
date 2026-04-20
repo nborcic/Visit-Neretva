@@ -74,8 +74,8 @@
 				</span>
 			{/if}
 			{#if data.description}
-				<span class="text-sm font-medium px-3 py-1 rounded-full bg-gray-100 text-gray-500">
-					{data.description}
+				<span class="text-sm font-medium px-3 py-1 rounded-full bg-gray-100 text-gray-500">-
+					{data.description}-
 				</span>
 			{/if}
 		</div>
