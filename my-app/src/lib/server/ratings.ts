@@ -1,19 +1,19 @@
-import { MONGODB_DB_NAME, MONGODB_URI } from "$env/static/private";
+import { env } from "$env/dynamic/private";
 import { MongoClient } from "mongodb";
 
-const databaseName = MONGODB_DB_NAME || "visit_neretva";
 const collectionName = "ratings";
 
 let cachedClient: MongoClient | null = null;
 
 function getClient(): MongoClient {
-  if (!MONGODB_URI) {
+  const uri = env.MONGODB_URI;
+  if (!uri) {
     throw new Error("Missing MONGODB_URI env variable");
   }
 
   if (!cachedClient) {
     // Defaults are 30s — spot pages felt "stuck" when Atlas/network was slow or blocked.
-    cachedClient = new MongoClient(MONGODB_URI, {
+    cachedClient = new MongoClient(uri, {
       serverSelectionTimeoutMS: 5_000,
       connectTimeoutMS: 5_000,
       socketTimeoutMS: 10_000,
@@ -31,7 +31,7 @@ async function getCollection() {
   try {
     const client = getClient();
     await client.connect();
-    return client.db(databaseName).collection(collectionName);
+    return client.db(env.MONGODB_DB_NAME || "visit_neretva").collection(collectionName);
   } catch (err) {
     resetClient();
     throw err;

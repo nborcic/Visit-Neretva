@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { pics } from "$lib/carouselPics";
+  import { pics } from "#lib/carouselPics";
   import emblaCarouselSvelte from "embla-carousel-svelte";
   import Autoplay from "embla-carousel-autoplay";
   import type { PageData } from "./$types";
@@ -13,7 +13,7 @@
   });
 
   let options = { loop: true };
-  let plugins = [Autoplay(300)];
+  let plugins = [Autoplay()];
 </script>
 
 <div class="h-24 w-full" id="top"></div>

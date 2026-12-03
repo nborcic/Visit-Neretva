@@ -1,4 +1,4 @@
-import { spots } from "$lib/sampleData";
+import { spots } from "#lib/sampleData";
 export const stars = [
   { name: "color1", star1: "★" },
   { name: "color2", star2: "★★" },

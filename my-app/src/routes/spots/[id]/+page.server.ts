@@ -1,6 +1,6 @@
 import { fail } from "@sveltejs/kit";
-import { spots } from "$lib/sampleData";
-import { getSpotRatingStats, saveSpotRating } from "$lib/server/ratings";
+import { spots } from "#lib/sampleData";
+import { getSpotRatingStats, saveSpotRating } from "#lib/server/ratings";
 import type { Actions, PageServerLoad } from "./$types";
 
 export const prerender = false;

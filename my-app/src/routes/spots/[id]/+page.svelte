@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import Swal from 'sweetalert2';
-	import type { SubmitFunction } from '@sveltejs/kit';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
@@ -33,7 +32,7 @@
 		);
 	}
 
-	const enhanceRatingSubmit: SubmitFunction = () => {
+	const enhanceRatingSubmit: NonNullable<Parameters<typeof enhance>[1]> = () => {
 		submitting = true;
 		return async ({ result }) => {
 			submitting = false;
